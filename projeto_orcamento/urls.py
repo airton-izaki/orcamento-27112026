@@ -18,10 +18,26 @@ from django.contrib import admin
 from django.urls import path
 
 from app_home.views                 import HomeView
+from app_despesa.views              import (
+                                            DespesaCriarGrupoView, 
+                                            DespesaCriarView, 
+                                            DespesaListarView,
+                                            DespesaCriarEspecieView,
+                                            )
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # 
-    path('',                        HomeView.as_view(),         name = 'index'),
+    # Página home
+    path('',                        HomeView.as_view(),                 name = 'index'),
+
+    # Despesas
+    path('despesa/criar/',          DespesaCriarView.as_view(),         name = 'despesa_criar'),
+    path('despesa/listar/',         DespesaListarView.as_view(),        name = 'despesa_listar'),
+    path('despesa/grupo/',          DespesaCriarGrupoView.as_view(),    name = 'criar_grupo'),
+    path('despesa/especie/',        DespesaCriarEspecieView.as_view(),  name = 'criar_especie'),
+
+
+
+
 ]

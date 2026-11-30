@@ -1,0 +1,104 @@
+.site-navbar,
+nav.navbar {
+    --navbar-green: #176b57;
+    --navbar-green-dark: #105342;
+    --navbar-ink: #18332d;
+    --navbar-muted: #eaf4ef;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    min-height: 76px;
+    padding: 0.75rem clamp(1rem, 4vw, 3.5rem);
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e5eee9;
+    box-shadow: 0 5px 20px rgba(20, 60, 47, 0.07);
+}
+
+nav.navbar > .content-fluid,
+nav.navbar > .container-fluid {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+nav.navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    color: var(--navbar-ink);
+    font-size: 1.3rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+nav.navbar .navbar-brand:hover {
+    color: var(--navbar-green);
+}
+
+nav.navbar .logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+nav.navbar .navbar-collapse {
+    flex-grow: 0;
+}
+
+nav.navbar .nav {
+    align-items: center;
+    gap: 0.35rem;
+}
+
+nav.navbar .nav-link {
+    position: relative;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.65rem;
+    color: #52665f;
+    font-size: 0.94rem;
+    font-weight: 600;
+    transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+nav.navbar .nav-link:hover,
+nav.navbar .nav-link:focus-visible {
+    color: var(--navbar-green-dark);
+    background: var(--navbar-muted);
+    transform: translateY(-1px);
+}
+
+nav.navbar .navbar-toggler {
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #cfe1d8;
+    border-radius: 0.65rem;
+    box-shadow: none;
+}
+
+nav.navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(23, 107, 87, 0.16);
+}
+
+@media (max-width: 991.98px) {
+    nav.navbar .navbar-collapse {
+        width: 100%;
+        padding-top: 0.75rem;
+    }
+
+    nav.navbar .nav {
+        align-items: stretch;
+        gap: 0.2rem;
+    }
+
+    nav.navbar .nav-link {
+        padding: 0.7rem 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav.navbar .nav-link {
+        transition: none;
+    }
+}

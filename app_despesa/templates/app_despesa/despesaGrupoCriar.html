@@ -1,0 +1,58 @@
+{% extends 'app_home/base.html' %}
+
+{% load static %}
+
+{% block title %}
+    Criar grupos
+{% endblock %}
+
+{% block content %}
+    <link rel = "stylesheet" href = "{% static 'style/despesa.css' %}">
+
+   
+
+    <div class = "container">
+        <div class = "card">
+            <div class="card-header">
+                <h5 class = "card-title">Criar Novo Grupo de Despesas</h5>
+            </div>
+
+            <div class = "card-body">
+                <form action="">
+                    {% csrf_token %}
+
+                    <div class = "principal">
+                        <label class = "form-label"  for = "{{ form.nomeGrupo.id_for_label }}">Nome do Grupo</label>
+                        {{ form.nomeGrupo }}
+
+                        {% if form.nomeGrupo.errors %}
+                            <div class="text-danger">
+                                {{ form.nomeGrupo.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Botões -->
+                    <div class = "card-button">
+                        <button class = "btn card-button-save" type = "submit">Cadastrar Grupo</button>
+                        <button class = "btn card-button-reset" type = "reset">Cancelar</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}
