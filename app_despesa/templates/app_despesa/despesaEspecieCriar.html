@@ -8,4 +8,80 @@
 
 {% block content %}
     <h1>Criar Espécie de despesa</h1>
+
+    <div class = "container despesa-form-page">
+        <div class = "card">
+            <div class = "card-header">
+                <h5 class = "card-title"> Preencha o cadastro abaixo para criar uma Espécie de Despesa </h5>
+            </div>
+
+            <div class = "card-body">
+                <form  class = "form-ajax" data-resultado-modal="especieResultadoModal" method = "post"  action = "{% url 'criar_especie' %}">
+                    {% csrf_token %}
+
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label  class = "form-label"  for = "{{ form.grupo.id_for_label }}">Grupo de Despesa</label>
+                            {{ form.grupo }}
+
+                            {% if form.grupo.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.grupo.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {%  endif %}
+                        </div>
+
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.nomeEspecie.id_for_label }}"> Espécie </label>
+                            {{ form.nomeEspecie }}
+
+                            {% if form.nomeEspecie.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.nomeEspecie.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger mt-2">
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class = "card-button">
+                        <button class = "btn card-button-save" type = "submit">Cadastrar Espécie</button>
+                        <button class = "btn  card-button-reset" type="reset">Cancelar</button>
+                        <a class = "btn card-button-back" href = "{% url 'despesa_listar' %}">Voltar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="especieResultadoModal" tabindex="-1" aria-labelledby="especieResultadoTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content grupo-modal-content">
+                <div class="modal-header grupo-modal-header">
+                    <div class="grupo-modal-icon js-resultado-icone" aria-hidden="true">✓</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <h5 class="modal-title mb-2 js-resultado-titulo" id="especieResultadoTitulo"></h5>
+                    <p class="mb-0 js-resultado-mensagem"></p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Entendi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/formulario_ajax_modal.js' %}"></script>
 {% endblock %}

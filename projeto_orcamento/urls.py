@@ -19,11 +19,28 @@ from django.urls import path
 
 from app_home.views                 import HomeView
 from app_despesa.views              import (
-                                            DespesaCriarGrupoView, 
-                                            DespesaCriarView, 
-                                            DespesaListarView,
-                                            DespesaCriarEspecieView,
+                                                DespesaCriarGrupoView, 
+                                                DespesaCriarView, 
+                                                DespesaListarView,
+                                                DespesaCriarEspecieView,
                                             )
+
+from app_investimento.views         import (
+                                                InvestimentoView
+                                            )
+
+
+from app_cartao.views               import (
+                                                CartaoView
+                                            )
+
+from app_receita.views              import (
+                                                ReceitaView
+                                            )
+
+
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -37,7 +54,18 @@ urlpatterns = [
     path('despesa/grupo/',          DespesaCriarGrupoView.as_view(),    name = 'criar_grupo'),
     path('despesa/especie/',        DespesaCriarEspecieView.as_view(),  name = 'criar_especie'),
 
+    # Investimento
+    path('investimento/',           InvestimentoView.as_view(),         name = 'investimento'),
 
 
 
+
+    # Cartão de Crédito
+    path('cartao/',                 CartaoView.as_view(),               name = 'cartao'),
+
+
+
+
+    # Receita
+    path('receita/',                ReceitaView.as_view(),              name = 'receita'),
 ]

@@ -42,3 +42,60 @@ class Grupo(models.Model):
 
     def __str__(self):
         return f"{self.nomeGrupo}"
+
+
+# ────────────────────────────────────────────────────────────────────
+# Espécie de despesa 
+# ────────────────────────────────────────────────────────────────────
+class Especie(models.Model):
+    grupo = models.ForeignKey(
+        'Grupo',
+        verbose_name  ='Grupo de Despesa',
+        on_delete     = models.RESTRICT,
+        db_constraint = True,
+        null          = False,
+        related_name  = "especies",
+    )
+
+    nomeEspecie = models.CharField(
+        verbose_name = 'Espécie',
+        max_length   = 50,
+        unique       = True,
+        blank        = False,
+        null         = False,
+    )
+
+    class Meta:
+        verbose_name = 'Espécie de Despesa'
+        verbose_name_plural = 'Espécies de Despesas'
+        ordering = ['nomeEspecie']
+        db_table = 'especie'
+
+
+    def clean(self):
+        if self.nomeEspecie:
+            nome_limpo = self.nomeEspecie.strip().title()
+            existe = (
+                Especie.objects.filter(
+                    nomeEspecie__iexact = nome_limpo
+                )
+                .exclude( pk = self.pk)
+                .exists()
+            )
+
+        if existe:
+            raise ValidationError({
+                'nomeEspecie': 'Já existe uma espécie com esse nome.'
+            })
+
+    def save(self, *args, **kwargs):
+        if self.nomeEspecie:
+            self.nomeEspecie = self.nomeEspecie.strip().title()
+
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+
+    def __str__(self):
+        return self.nomeEspecie
+

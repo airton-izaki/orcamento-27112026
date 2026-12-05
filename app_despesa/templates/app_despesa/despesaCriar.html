@@ -7,9 +7,18 @@
 {% endblock %}
 
 {% block content %}
+
     <div class = "container">
         <h1>Criar despesas</h1>
-        <a class = "btn" href = "{% url  'criar_grupo' %}">Criar Grupos</a>
-        <a class = "btn" href = "{% url  'criar_especie' %}">Criar Espécie</a>
+        <div class = "btm-header">
+            <ul   class = "menu-navegacao">
+                <li   class = "item">
+                    <a class = "btn_grupo" href = "{% url  'criar_grupo' %}">Criar Grupos</a>
+                    <a class = "btn_especie" href = "{% url  'criar_especie' %}">Criar Espécie</a>
+                </li>
+            </ul>
+        </div>
+        
     </div>
+
 {% endblock %}

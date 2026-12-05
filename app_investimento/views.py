@@ -1,3 +1,8 @@
 from django.shortcuts import render
+from django.views.generic       import TemplateView
 
-# Create your views here.
+
+class InvestimentoView(TemplateView):
+    template_name = 'app_investimento/investimento.html'
+
+

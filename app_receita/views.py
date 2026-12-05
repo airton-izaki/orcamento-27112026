@@ -1,3 +1,10 @@
 from django.shortcuts import render
+from django.views.generic       import TemplateView
 
-# Create your views here.
+
+
+
+class ReceitaView(TemplateView):
+    template_name = 'app_receita/receita.html'
+
+

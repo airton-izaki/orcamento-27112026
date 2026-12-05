@@ -1,0 +1,95 @@
+
+.card-button-save, .card-button-reset, .card-button-back, .card-button-info, .btn_grupo, .btn_especie {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14rem;
+   
+    padding: .55rem 1rem;
+    border-radius: .65rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    margin-top: 10px;
+
+    text-decoration: none;
+    
+}
+
+.card-button-save {
+    background: #16a34a;
+    color: #fff;
+} 
+
+.card-button-reset {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.card-button-back{
+    background: #334155;
+    color: #fff;
+} 
+
+.card-button-info {
+    background: #911110;
+    color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+.grupo-modal-content {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgba(25, 35, 55, .2);
+    overflow: hidden;
+}
+
+.grupo-modal-header {
+    justify-content: center;
+    border-bottom: 0;
+    padding: 1.5rem 1.5rem 0;
+    position: relative;
+}
+
+.grupo-modal-header .btn-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.grupo-modal-icon {
+    align-items: center;
+    background: #e7f7ed;
+    border-radius: 50%;
+    color: #198754;
+    display: flex;
+    font-size: 2rem;
+    font-weight: 700;
+    height: 4rem;
+    justify-content: center;
+    width: 4rem;
+}
+
+.grupo-modal-icon-erro {
+    background: #fdebec;
+    color: #dc3545;
+}
+
+.grupo-modal-content .modal-title {
+    color: #263238;
+    font-weight: 700;
+}
+
+.grupo-modal-content .modal-body p {
+    color: #5c6670;
+    white-space: pre-line;
+}

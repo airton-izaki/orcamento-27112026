@@ -6,11 +6,7 @@
     Criar grupos
 {% endblock %}
 
-{% block content %}
-    <link rel = "stylesheet" href = "{% static 'style/despesa.css' %}">
-
-   
-
+{% block content %}   
     <div class = "container">
         <div class = "card">
             <div class="card-header">
@@ -18,7 +14,7 @@
             </div>
 
             <div class = "card-body">
-                <form action="">
+                <form  class = "form-ajax" data-resultado-modal="grupoResultadoModal" method = "post"  action = "{% url 'criar_grupo' %}">
                     {% csrf_token %}
 
                     <div class = "principal">
@@ -34,8 +30,10 @@
 
                     <!-- Botões -->
                     <div class = "card-button">
-                        <button class = "btn card-button-save" type = "submit">Cadastrar Grupo</button>
-                        <button class = "btn card-button-reset" type = "reset">Cancelar</button>
+                        <button  class = "btn card-button-save" type = "submit">Cadastrar Grupo</button>
+                        <button  class = "btn card-button-reset" type = "reset">Cancelar</button>
+                        <a class = "btn  card-button-back" href = "{% url 'despesa_listar' %}">Voltar</a>
+                        <a class = "btn  card-button-info" href = "{% url 'despesa_listar' %}">Cadastrar  Espécie</a>
                     </div>
 
                 </form>
@@ -43,16 +41,23 @@
         </div>
     </div>
 
+    <div class="modal fade" id="grupoResultadoModal" tabindex="-1" aria-labelledby="grupoResultadoTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content grupo-modal-content">
+                <div class="modal-header grupo-modal-header">
+                    <div class="grupo-modal-icon js-resultado-icone" id="grupoResultadoIcone" aria-hidden="true">✓</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <h5 class="modal-title mb-2 js-resultado-titulo" id="grupoResultadoTitulo"></h5>
+                    <p class="mb-0 js-resultado-mensagem" id="grupoResultadoMensagem"></p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Entendi</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-
-
-
-
-
-
-
-
-
-
-
+    <script src="{% static 'js/formulario_ajax_modal.js' %}"></script>
 {% endblock %}
