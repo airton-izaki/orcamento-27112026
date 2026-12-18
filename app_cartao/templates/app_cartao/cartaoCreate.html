@@ -1,0 +1,240 @@
+{% extends 'app_home/base.html' %}
+
+{% load static %}
+
+{% block title %}
+    Criar Cartão
+{% endblock %}
+
+{% block content %}
+    <h1>Criar Crédito</h1>
+    <div class = "container">
+        <div class = "card">
+            <div class = "card-header">
+                <span>Preencha os dados abaixo para cadastrar um cartão de crédio</span>
+            </div>
+
+            <div class = "card-body">
+                <form  class = "form-classe" method = "post" action = "{% url 'cartao_criar' %}">
+                    {% csrf_token %}
+                    
+                    <!------ Cartão Principal ------>
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.cartao_principal.id_for_label }}">Cartão Principal</label>
+                            {{ form.cartao_principal }}
+
+                            {% if form.cartao_principal.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.cartao_principal.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <!------ Titular ------>
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.titular.id_for_label }}">Titular</label>
+                            {{ form.titular }}
+
+                            {% if form.titular.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.titular.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!------ Banco ------>
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.banco.id_for_label }}">Banco</label>
+                            {{ form.banco }}
+
+                            {% if form.banco.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.banco.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <!------ Nome do Cartão ------>
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.nome_cartao.id_for_label }}"> Nome do Cartão</label>
+                            {{ form.nome_cartao }}
+
+                            {% if form.nome_cartao.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.nome_cartao.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!------ Bandeira ------>
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.bandeira.id_for_label }}">Bandeira</label>
+                            {{ form.bandeira }}
+
+                            {% if form.bandeira.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.bandeira.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <!------ Categoria ------>
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.categoria.id_for_label }}">Categoria</label>
+                            {{ form.categoria }}
+
+                            {% if form.categoria.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.categoria.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!------ Final ------>
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.final.id_for_label }}">Final</label>
+                            {{ form.final }}
+
+                            {% if form.final.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.final.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <!------ Limite ------>
+                        <div class = "col-3">
+                            <label class = "form-label" for = "{{ form.limite.id_for_label }}">Limite</label>
+                            {{ form.limite }}
+
+                            {% if form.limite.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.limite.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                         <!------ Virtual? ------>
+                        <div class = "col-3">
+                            <label class = "form-label" for = "{{ form.virtual.id_for_label }}">Virtual?</label>
+                            {{ form.virtual }}
+
+                            {% if form.virtual.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.virtual.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+
+
+
+                    <!------ Dia de Vencimento ------>
+                    <div class = "row">
+                        <div class = "col-3">
+                            <label class = "form-label" for = "{{ form.final.id_for_label }}">Dia de Vencimento</label>
+                            {{ form.final }}
+
+                            {% if form.final.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.final.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <!------ Dia Limite ------>
+                        <div class = "col-3">
+                            <label class = "form-label" for = "{{ form.dia_limite.id_for_label }}">Dia Limite</label>
+                            {{ form.dia_limite }}
+
+                            {% if form.dia_limite.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.dia_limite.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                         <!------ Status ------>
+                         <div class = "col-3">
+                            <label class = "form-label" for = "{{ form.status.id_for_label }}">Status</label>
+                            {{ form.status }}
+
+                            {% if form.status.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.status.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <!------ Tipo de Cartão ------>
+                        <div class = "col-3">
+                            <label class = "form-label" for = "{{ form.tipo_cartao.id_for_label }}">Tipo de Cartão</label>
+                            {{ form.tipo_cartao }}
+
+                            {% if form.tipo_cartao.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.tipo_cartao.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+
+
+
+                   
+                   
+
+                    <!------ Observação ------>
+                    <div class = "row">
+                        <div class = "col">
+                            <label class = "form-label" for = "{{ form.observacao.id_for_label }}">Observação</label>
+                            {{ form.observacao }}
+
+                            {% if form.observacao.errors  %}
+                                <div class = "invalid-feedback d-block">
+                                    {% for error in form.observacao.errors %}
+                                        <span>{{ error }}</span>{% if not forloop.last %}<br>{% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+
+                    <div class = "modal-button">
+                        <button type = "button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="submit" class="btn btn-info">Cadastrar Cartão</button>
+                        <a class="btn btn-primary" href="{% url 'cartao' %}">Voltar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

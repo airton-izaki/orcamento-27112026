@@ -31,7 +31,13 @@ from app_investimento.views         import (
 
 
 from app_cartao.views               import (
-                                                CartaoView
+                                                CartaoView,
+                                                CartaoCreateView
+                                            )
+
+from app_investimento.views         import (
+                                                InvestimentoCreateView,
+                                                ResgateView,
                                             )
 
 from app_receita.views              import (
@@ -56,13 +62,13 @@ urlpatterns = [
 
     # Investimento
     path('investimento/',           InvestimentoView.as_view(),         name = 'investimento'),
-
-
+    path('investimento/criar/',     InvestimentoCreateView.as_view(),   name = 'investimento_criar'),
+    path('investimento/resgate/',   ResgateView.as_view(),              name = 'investimento_resgate'),
 
 
     # Cartão de Crédito
     path('cartao/',                 CartaoView.as_view(),               name = 'cartao'),
-
+    path('cartao/criar/',           CartaoCreateView.as_view(),         name = 'cartao_criar'),
 
 
 

@@ -1,16 +1,16 @@
 ﻿from django.shortcuts import render
-from django.views.generic           import TemplateView, CreateView
-from django.urls                    import reverse_lazy
-from django.http                    import JsonResponse
-from django.contrib                 import messages
+from django.views.generic                   import TemplateView, CreateView
+from django.urls                            import reverse_lazy
+from django.http                            import JsonResponse
+from django.contrib                         import messages
 
 
 
-from app_despesa.models             import Grupo, Especie
+from app_despesa.models                     import Grupo, Especie, Despesa
 
-from app_despesa.forms.grupoForms   import DespesaGrupoForm
-from app_despesa.forms.especieForms import EspecieForm
-
+from app_despesa.forms.grupoForms           import DespesaGrupoForm
+from app_despesa.forms.especieForms         import EspecieForm
+from app_despesa.forms.despesaCriarForms    import DespesaForm
 
 
 # ───────────────────────────────────────────────────────────────────────────
@@ -104,9 +104,11 @@ class DespesaCriarEspecieView(CreateView):
 
 
 
-class DespesaCriarView(TemplateView):
+class DespesaCriarView(CreateView):
+    model = Despesa
+    form_class = DespesaForm
     template_name = 'app_despesa/despesaCriar.html'
-
+    success_url = reverse_lazy('despesa_lista')
 
 
 

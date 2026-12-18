@@ -1,0 +1,98 @@
+{% extends 'app_home/base.html' %}
+
+{% load static %}
+
+{% block title %}
+    Resgate
+{% endblock %}
+
+{% block content %}
+    <h1>Resgate</h1>
+    <div class="card">
+        <div class="card-header">
+            Resgate
+        </div>
+        <div class="card-body">
+            <form action = "{% url 'investimento_resgate' %}" method="post">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class = "col-6">
+                        <label class = "form-label" for = "{{ form.investimento.id_for_label }}">
+                             {{ form.investimento.label }}
+                        </label>
+                       {{ form.investimento }}
+
+                       {% if form.investimento.errors  %}
+                            <div class = "text-danger">
+                                {{ form.investimento.errors }}
+                            </div>
+                       {% endif %}
+                    </div>
+                    <div class = "col-6">
+                        <label class = "form-label" for = "{{ form.data_movimentacao.id_for_label }}">
+                             {{ form.data_movimentacao.label }}
+                        </label>
+                       {{ form.data_movimentacao }}
+
+                       {% if form.data_movimentacao.errors  %}
+                            <div class = "text-danger">
+                                {{ form.data_movimentacao.errors }}
+                            </div>
+                       {% endif %}
+                    </div>
+                </div>
+
+                 <div class = "row">
+                    <div class = "col-6">
+                        <label class = "form-label" for = "{{ form.valor_resgate.id_for_label }}">
+                             {{ form.valor_resgate.label }}
+                        </label>
+                       {{ form.valor_resgate }}
+
+                       {% if form.valor_resgate.errors  %}
+                            <div class = "text-danger">
+                                {{ form.valor_resgate.errors }}
+                            </div>
+                       {% endif %}
+                    </div>
+                    <div class = "col-6">
+                        <label class = "form-label" for = "{{ form.resgate_total.id_for_label }}">
+                             {{ form.resgate_total.label }}
+                        </label>
+                       {{ form.resgate_total }}
+
+                       {% if form.resgate_total.errors  %}
+                            <div class = "text-danger">
+                                {{ form.resgate_total.errors }}
+                            </div>
+                       {% endif %}
+                    </div>
+                </div>
+
+                <div class = "row">
+                    <div class="col">
+                        <label class = "form-label" for = "{{ form.observacao.id_for_label }}">
+                             {{ form.observacao.label }}
+                        </label>
+                       {{ form.observacao }}
+
+                       {% if form.observacao.errors  %}
+                            <div class = "text-danger">
+                                {{ form.observacao.errors }}
+                            </div>
+                       {% endif %}
+                    </div>
+                </div>
+
+                <div class = "card-button">
+                    <button class = "btn card-button-save" type = "submit">Fazer Resgate</button>
+                    <button class = "btn  card-button-reset" type="reset">Cancelar</button>
+                    <a class = "btn card-button-back" href = "{% url 'investimento' %}">Voltar</a>
+                </div>
+                     
+            </form>
+            
+        </div>
+    </div>
+{% endblock %}

@@ -10,13 +10,130 @@
 
     <div class = "container">
         <h1>Criar despesas</h1>
-        <div class = "btm-header">
+        <div class = "bn-header">
             <ul   class = "menu-navegacao">
                 <li   class = "item">
                     <a class = "btn_grupo" href = "{% url  'criar_grupo' %}">Criar Grupos</a>
                     <a class = "btn_especie" href = "{% url  'criar_especie' %}">Criar Espécie</a>
                 </li>
             </ul>
+        </div>
+
+        <div class = "card">
+            <div class = "card-header">
+                <span>Preencha o formulário abaixo para cadastrar uma despesa</span>
+            </div>
+            <div class = "card-body">
+                <form action = "" method = "post">
+                    {%  csrf_token %}
+
+                    <div id="errorContainer" class="alert alert-danger d-none">
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.grupo.id_for_label }}">
+                                {{ form.grupo.label }}
+                            </label>
+                            {{ form.grupo }}
+
+                            {% if form.grupo.errors %}
+                                <div class = "text-danger">
+                                    {{ form.grupo.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                         <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.especie.id_for_label }}">
+                                {{ form.especie.label }}
+                            </label>
+                            {{ form.especie }}
+
+                            {% if form.especie.errors %}
+                                <div class = "text-danger">
+                                    {{ form.especie.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.descricao.id_for_label }}">
+                                {{ form.descricao.label }}
+                            </label>
+                            {{ form.descricao }}
+
+                            {% if form.descricao.errors %}
+                                <div class = "text-danger">
+                                    {{ form.descricao.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                         <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.local.id_for_label }}">
+                                {{ form.local.label }}
+                            </label>
+                            {{ form.local }}
+
+                            {% if form.local.errors %}
+                                <div class = "text-danger">
+                                    {{ form.local.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.data.id_for_label }}">
+                                {{ form.data.label }}
+                            </label>
+                            {{ form.data }}
+                        </div>
+                         <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.forma_pagamento.id_for_label }}">
+                                {{ form.forma_pagamento.label }}
+                            </label>
+                            {{ form.forma_pagamento }}
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.origem.id_for_label }}">
+                                {{ form.origem.label }}
+                            </label>
+                            {{ form.origem }}
+                        </div>
+                         <div class = "col-6">
+                            <label class = "form-label" for = "{{ form.valor.id_for_label }}">
+                                {{ form.valor.label }}
+                            </label>
+                            {{ form.valor }}
+                        </div>
+                    </div>
+                    <div class = "row">
+                        <div class = "col-12">
+                            <label class = "form-label" for = "{{ form.observacao.id_for_label }}">
+                                {{ form.observacao.label }}
+                            </label>
+                            {{ form.observacao }}
+                        </div>                        
+                    </div>
+
+                    <div class="modal-button">
+                        <button type = "button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="submit" class="btn btn-info">Cadastrar Despesas</button>
+                        <a class="btn btn-primary" href="{% url 'despesa_listar' %}">Voltar</a>
+                    </div>
+                </form>
+            </div>
         </div>
         
     </div>
