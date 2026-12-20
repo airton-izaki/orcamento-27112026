@@ -1,5 +1,5 @@
 ﻿from django.shortcuts import render
-from django.views.generic                   import TemplateView, CreateView
+from django.views.generic                   import TemplateView, CreateView, ListView
 from django.urls                            import reverse_lazy
 from django.http                            import JsonResponse
 from django.contrib                         import messages
@@ -117,5 +117,6 @@ class DespesaCriarView(CreateView):
 
 
 
-class DespesaListarView(TemplateView):
+class DespesaListarView(ListView):
+    model = Despesa    
     template_name = 'app_despesa/despesaListar.html'

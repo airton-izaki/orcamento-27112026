@@ -7,5 +7,156 @@
 {% endblock %}
 
 {% block content %}
-    <h1>Receita</h1>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class = "container-header">
+                <h3>Receitas</h3>
+                <a class = "btn"  href = "{% url 'receita_criar' %}">Nova Receita</a>
+                <button     class = "btn btn-outline-primary"
+                            type = "button"
+                            data-bs-toggle = "offcanvas"
+                            data-bs-target = "#offcanvas-receita"
+                            aria-controls = "offcanvas-receita">
+                    Filtros
+                </button>
+            </div>
+
+            <!-- Filtros Offcanvas -->
+            <div class = "offcanvas offcanvas-start" 
+                tabindex = "-1"  
+                id = "offcanvas-receita" 
+                aria-labelledby = "offcanvasLabel-receita"
+                >
+
+                <div class = "offcanvas-header">
+                    <h5 class = "offcanvas-title" id = "offcanvasLabel-receita">Filtros</h5>
+                    <button  class = "btn-close text-reset"  type = "button"  data-bs-dismiss = "offcanvas"  aria-label = "Close"></button>
+                </div>
+
+                <div class="offcanvas-body">
+                    <form method="get">
+                        <label for="titular" class="form-label"> Titular </label>
+                        <select    name = "titular"   id = "titular"   class = "form-select">
+                            <option value = "">Todos</option>
+
+                            {% for valor, nome in titulares %}
+                                <option
+                                    value = "{{ valor }}"
+                                        {% if titular_selecionado == valor %}
+                                            selected
+                                        {% endif %} 
+                                    >
+                                    {{ nome }}
+                                </option>
+
+                            {% endfor %}
+                        </select>
+                    
+                        <!-- Categoria -->
+                        <label   for = "categoria"  class = "form-label">  Categoria  </label>
+                        <select   name = "categoria"   id = "categoria"   class = "form-select">
+                            <option value="">Todas</option>
+                                {% for valor, nome in categorias %}
+                                    <option
+                                        value = "{{ valor }}"
+                                            {% if categoria_selecionada == valor %}
+                                                selected
+                                            {% endif %}
+                                        >
+                                        {{ nome }}
+                                    </option>
+                                {% endfor %}
+                        </select>
+                    
+                        <!-- Fonte Pagadora -->
+                        <label   for = "fonte"   class = "form-label"> Fonte Pagadora </label>
+                        <input   type = "text"  name = "fonte"  id = "fonte"  class = "form-control" value = "{{ fonte_selecionada }}"   placeholder = "Pesquisar fonte..." >
+
+                        <!-- Data Inicial-->
+                        <label for="data_inicial" class="form-label"> Data Inicial </label>
+                        <input
+                                type="date"
+                                name="data_inicial"
+                                id="data_inicial"
+                                class="form-control"
+                                value="{{ data_inicial }}"
+                            >
+
+                        <!-- Data Finaç-->
+                        <label for="data_final" class="form-label"> Data Final </label>
+                        <input type = "date"  name="data_final"  id="data_final"  class = "form-control"  value = "{{ data_final }}">
+
+                        <!-- Botões -->
+                        <button  type = "submit"  class = "btn btn-primary" > Filtrar </button>
+                        <a  class = "btn btn-outline-secondary"  href = "{{ request.path }}" > Limpar Filtros </a>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Listagem -->
+        <div class = "card">
+            <div class = "card-header">
+                <div class = "row g-3 mb-4">
+                    <div class="col-md-6">
+                        <h6 class="text-muted">  Quantidade de Receitas
+                        </h6>
+
+                    <h3 class="mb-0">
+                        {{ quantidade_receita }}
+                    </h3>
+                    </div>
+                    <!-- TOTAL -->
+                    <div class="col-md-6">
+                        <div class="card-total">
+                            <h6 class="text-muted"> Total de Receitas </h6>
+                            <h3 class="text-success mb-0"> R$ {{ total_receita|floatformat:2 }} </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class = "card-body">
+
+                <table  class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Data</th>
+                            <th>Titular</th>
+                            <th>Fonte Pagadora</th>
+                            <th>Categoria</th>
+                            <th>Descrição</th>
+                            <th class="text-end">Valor</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for receita in receitas %}
+                            <tr>
+                                <td>  {{ receita.data_recebimento|date:"d/m/Y" }}  </td>
+                                <td>  {{ receita.get_titular_display }}  </td>
+                                <td>  {{ receita.fonte }}  </td>
+                                <td>  {{ receita.get_categoria_display }}  </td>
+                                <td>  {{ receita.descricao|default:"-" }}  </td>
+                                <td>  R$ {{ receita.valor|floatformat:2 }}  </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td class = "text-center text-muted py-4"  colspan="6">
+                                    Nenhuma receita encontrada.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
 {% endblock %}

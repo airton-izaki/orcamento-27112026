@@ -8,16 +8,50 @@
 
 {% block content %}
     <div class = "container">
-        <h1>Listar despesas</h1>
-        <div class = "button-title">
-            <nav>
-                <ul  class = "nav">
-                    <li  class = nav-item>
-                        <a class = "btn  nav-link"  href = "{% url 'despesa_criar' %}">Criar Despesa</a>
-                    </li>
-                </ul>
-            </nav>
-            
+        <h1>Listar despesas</h1>        
+        <div class = "btn-header">
+            <ul class = "menu-navegacao">
+                <li  class = "menu-item">
+                    <button   class = "btn btn-azul"  type = "button"  data-bs-toggle = "offcanvas"  data-bs-target = "#filtroCanvas">
+                        <span class = "material-symbols-outlined">filter_alt</span>
+                        Filtros
+                    </button>
+                </li>
+                <li class = "menu-item">
+                    <a  class = "btn-despesa"  href = "{% url 'despesa_criar' %}">
+                        <span class="material-symbols-outlined">money_bag</span>
+                        Lançar Despesa
+                    </a>
+                </li>                 
+            </ul>      
         </div>
+            <table  class = "table table-hover">
+                <thead  class = "table-thead">
+                    <tr>
+                        <td>DATA</td>
+                        <td>GRUPO</td>
+                        <td>ESPÉCIE</td>
+                        <td>DESCRIÇÃO</td>
+                        <td>FORMA DE PAGAMENTO</td>
+                        <td class = "text-end pe-3">Total: R$ {{ total_filtrado|floatformat:2 }}</td>
+                        <td class = 'text-center'>AÇÃO</td>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {%  for despesa in despesas  %}
+                        <tr>
+                            <td>  {{ receita.data_recebimento|date:"d/m/Y" }}  </td>
+
+
+
+                            <td  class = "text-end text-success fw-semibold">  R$ {{ receita.valor|floatformat:2 }}  </td>
+                        </tr>
+
+                    {%  endfor %}
+                </tbody>
+
+            </table>
+    
     </div>
 {% endblock %}

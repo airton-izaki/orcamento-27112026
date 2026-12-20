@@ -1,13 +1,59 @@
 {% extends 'app_home/base.html' %}
+{% load static %}
 
-{% load static  %}
+{% block title %}Início{% endblock %}
 
-{% block title  %}
-    index
-{% endblock  %}
+{% block content %}
+    <link rel="stylesheet" href="{% static 'style/home.css' %}">
 
-{% block content  %}
-    <div class="container">
-        <h1>Index</h1>
-    </div>
-{% endblock  %}
+    <section class="home-dashboard" aria-labelledby="dashboard-title">
+        <header class="home-heading">
+            <span class="home-eyebrow">Visão geral</span>
+            <h1 id="dashboard-title">Seu orçamento</h1>
+            <p>Acompanhe seus principais números neste mês.</p>
+        </header>
+
+        <div class="summary-grid">
+            
+            <a class="summary-card summary-card--expenses" href="{% url 'despesa_listar' %}">
+                <div class="summary-card__top">
+                    <span class="summary-card__icon material-symbols-outlined" aria-hidden="true">paid</span>
+                    <span class="summary-card__label">Despesas</span>
+                </div>
+                <p class="summary-card__description">Total das despesas em dezembro/2026</p>
+                <strong class="summary-card__amount">R$ 1.000,00</strong>
+                <span class="summary-card__link">Ver despesas <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="summary-card summary-card--cards" href="{% url 'cartao' %}">
+                <div class="summary-card__top">
+                    <span class="summary-card__icon material-symbols-outlined" aria-hidden="true">credit_card</span>
+                    <span class="summary-card__label">Cartões</span>
+                </div>
+                <p class="summary-card__description">Total gasto nos cartões em dezembro/2026</p>
+                <strong class="summary-card__amount">R$ 1.000,00</strong>
+                <span class="summary-card__link">Ver cartões <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="summary-card summary-card--investments" href="{% url 'investimento' %}">
+                <div class="summary-card__top">
+                    <span class="summary-card__icon material-symbols-outlined" aria-hidden="true">finance_mode</span>
+                    <span class="summary-card__label">Investimentos</span>
+                </div>
+                <p class="summary-card__description">Total investido em dezembro/2026</p>
+                <strong class="summary-card__amount">R$ 1.000,00</strong>
+                <span class="summary-card__link">Ver investimentos <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="summary-card summary-card--income" href="{% url 'receita' %}">
+                <div class="summary-card__top">
+                    <span class="summary-card__icon material-symbols-outlined" aria-hidden="true">money_bag</span>
+                    <span class="summary-card__label">Receitas</span>
+                </div>
+                <p class="summary-card__description">Total recebido em dezembro/2026</p>
+                <strong class="summary-card__amount">R$ 1.000,00</strong>
+                <span class="summary-card__link">Ver receitas <span aria-hidden="true">→</span></span>
+            </a>
+        </div>
+    </section>
+{% endblock %}

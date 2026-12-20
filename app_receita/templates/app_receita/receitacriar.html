@@ -1,0 +1,139 @@
+{% extends 'app_home/base.html' %}
+
+{% load static %}
+
+{% block title %}
+    Criar Receita
+{% endblock %}
+
+{% block content %}
+   
+    <div class = "container">
+        <div class = "card">
+            <div class = "card-header">
+                <h1>Cadastrar Receita</h1>
+                <p>Preencha o formulário abaixo para cadastrar uma nova despesa</p>
+            </div>
+
+            <div  class = "card-body">
+                <form  class = "form-control"  id = "form-receita" action = "" method = "post">
+                    {% csrf_token %}
+
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label  class = "form-label" for = "{{  form.titular.id_for_label  }}">
+                                {{  form.titular.label }}
+                            </label>
+                            {{  form.titular }}
+
+                            {%  if form.titular.errors  %}
+                                <div class = "text-danger">
+                                    {{  form.titular.errors }}
+                                </div>
+                            {%  endif  %}
+                                
+                        </div>
+
+                        <div class = "col-6">
+                            <label  class = "form-label" for = "{{  form.fonte.id_for_label  }}">
+                                {{  form.fonte.label }}
+                            </label>
+                            {{  form.fonte }}
+
+                            {%  if form.fonte.errors  %}
+                                <div class = "text-danger">
+                                    {{  form.fonte.errors }}
+                                </div>
+                            {%  endif  %}
+                                
+                        </div>
+                    </div>
+                    
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label  class = "form-label" for = "{{  form.descricao.id_for_label  }}">
+                                {{  form.descricao.label }}
+                            </label>descricao
+                            {{  form.descricao }}
+
+                            {%  if form.descricao.errors  %}
+                                <div class = "text-danger">
+                                    {{  form.descricao.errors }}
+                                </div>
+                            {%  endif  %}
+                                
+                        </div>
+
+                        <div class = "col-6">
+                            <label  class = "form-label" for = "{{  form.data_recebimento.id_for_label  }}">
+                                {{  form.data_recebimento.label }}
+                            </label>
+                            {{  form.data_recebimento }}
+
+                            {%  if form.data_recebimento.errors  %}
+                                <div class = "text-danger">
+                                    {{  form.data_recebimento.errors }}
+                                </div>
+                            {%  endif  %}
+                                
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col-6">
+                            <label  class = "form-label" for = "{{  form.valor.id_for_label  }}">
+                                {{  form.valor.label }}
+                            </label>
+                            {{  form.valor }}
+
+                            {%  if form.valor.errors  %}
+                                <div class = "text-danger">
+                                    {{  form.valor.errors }}
+                                </div>
+                            {%  endif  %}
+                                
+                        </div>
+
+                        <div class = "col-6">
+                            <label  class = "form-label" for = "{{  form.categoria.id_for_label  }}">
+                                {{  form.categoria.label }}
+                            </label>
+                            {{  form.categoria }}
+
+                            {%  if form.categoria.errors  %}
+                                <div class = "text-danger">
+                                    {{  form.categoria.errors }}
+                                </div>
+                            {%  endif  %}
+                                
+                        </div>
+                    </div>
+
+                    <div class = "row">
+                        <div class = "col">
+                            <label  class = "form-label" for = "{{  form.observacao.id_for_label  }}">
+                                {{  form.observacao.label }}
+                            </label>
+                            {{  form.observacao }}
+
+                            {%  if form.valor.errors  %}
+                                <div class = "text-danger">
+                                    {{  form.observacao.errors }}
+                                </div>
+                            {%  endif  %}
+                                
+                        </div>                                                       
+                        
+                    </div>
+
+
+                    <div class="modal-button">
+                        <button type = "button" class = "btn btn-secondary" >Fechar</button>
+                        <button type="submit" class="btn btn-info">Cadastrar Receita</button>
+                        <a class="btn btn-primary" href="{% url 'receita' %}">Voltar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

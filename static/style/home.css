@@ -1,0 +1,146 @@
+.home-dashboard {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2.25rem) 0 3rem;
+}
+
+.home-heading {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.home-eyebrow {
+    color: #176b57;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.home-heading h1 {
+    margin: 0.35rem 0 0.4rem;
+    color: #18332d;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.home-heading p {
+    margin: 0;
+    color: #64756e;
+    font-size: 1rem;
+}
+
+.summary-grid {
+    display: grid;
+    max-width: 900px;
+    margin: 0 auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.1rem;
+}
+
+.summary-card {
+    --card-accent: #176b57;
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    padding: 1.1rem;
+    border: 1px solid #e5eee9;  
+    border-top: 3px solid #bd7a22; 
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(20, 60, 47, 0.06);
+    color: #18332d;
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.summary-card:hover,
+.summary-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--card-accent) 35%, white);
+    box-shadow: 0 14px 30px rgba(20, 60, 47, 0.12);
+    color: #18332d;
+}
+
+.summary-card:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--card-accent) 35%, white);
+    outline-offset: 3px;
+}
+
+.summary-card--expenses { --card-accent: #176b57; }
+.summary-card--cards { --card-accent: #4263a8; }
+.summary-card--investments { --card-accent: #8256a5; }
+.summary-card--income { --card-accent: #bd7a22; }
+
+.summary-card__top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.summary-card__icon {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--card-accent) 11%, white);
+    color: var(--card-accent);
+    font-size: 1.45rem;
+}
+
+.summary-card__label {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.summary-card__description {
+    margin: 0.9rem 0 0.25rem;
+    color: #64756e;
+    font-size: 0.9rem;
+}
+
+.summary-card__amount {
+    color: #18332d;
+    font-size: clamp(0.75rem, 1.05rem, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.summary-card__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    color: var(--card-accent);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.summary-card__link span {
+    font-size: 1.2rem;
+    transition: transform 160ms ease;
+}
+
+.summary-card:hover .summary-card__link span {
+    transform: translateX(3px);
+}
+
+@media (max-width: 400px) {
+    .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .summary-card {
+        min-height: 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .summary-card,
+    .summary-card__link span {
+        transition: none;
+    }
+}

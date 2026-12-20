@@ -41,7 +41,8 @@ from app_investimento.views         import (
                                             )
 
 from app_receita.views              import (
-                                                ReceitaView
+                                                ReceitaView,
+                                                ReceitaCriarView,
                                             )
 
 
@@ -74,4 +75,11 @@ urlpatterns = [
 
     # Receita
     path('receita/',                ReceitaView.as_view(),              name = 'receita'),
+    path('receita/criar',           ReceitaCriarView.as_view(),         name = 'receita_criar'),
+
+
+
+
+
+
 ]
