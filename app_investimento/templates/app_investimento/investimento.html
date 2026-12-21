@@ -1,19 +1,101 @@
 {% extends 'app_home/base.html' %}
 
-{% load static %}
-
-{% block title %}
-    Investimento
-{%endblock  %}
+{% block title %}Investimentos{% endblock %}
 
 {% block content %}
-    <h1>Investimento</h1>
-    <div class = "container">
-        <div class="container-title">
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                Criar Investimento
-            </button>
-            <a  class = "btn btn-info" href = "{% url 'investimento_resgate' %}">Fazer Resgate</a>
+    <div class="container-fluid py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Investimentos</h1>
+                <p class="text-muted mb-0">Gerenciamento e acompanhamento dos investimentos</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    Criar investimento
+                </button>
+                <a class="btn btn-info" href="{% url 'investimento_resgate' %}">Fazer resgate</a>
+            </div>
+        </div>
+
+        
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+
+<div class="row g-3 mb-4">
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100"><div class="card-body">
+                    <span class="text-muted small">Total investido</span>
+                    <h4 class="fw-bold text-primary mt-2 mb-0">R$ {{ total_investido|floatformat:2 }}</h4>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100"><div class="card-body">
+                    <span class="text-muted small">Total em investimentos ativos</span>
+                    <h4 class="fw-bold text-success mt-2 mb-0">R$ {{ total_ativos|floatformat:2 }}</h4>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100"><div class="card-body">
+                    <span class="text-muted small">Investimentos cadastrados</span>
+                    <h4 class="fw-bold mt-2 mb-0">{{ quantidade_investimentos }}</h4>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card shadow-sm border-0 h-100"><div class="card-body">
+                    <span class="text-muted small">Investimentos ativos</span>
+                    <h4 class="fw-bold text-success mt-2 mb-0">{{ quantidade_ativos }}</h4>
+                </div></div>
+            </div>
+        </div>
+
+
+
+
+                
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Investimento</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Instituição</th>
+                            <th scope="col">Aplicação</th>
+                            <th scope="col">Vencimento</th>
+                            <th scope="col" class="text-end">Valor inicial</th>
+                            <th scope="col">Taxa</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for investimento in investimentos %}
+                            <tr>
+                                <td>{{ investimento.nome_investimento }}</td>
+                                <td>{{ investimento.get_tipo_investimento_display }}</td>
+                                <td>{{ investimento.instituicao_financeira }}</td>
+                                <td>{{ investimento.data_aplicacao|date:"d/m/Y" }}</td>
+                                <td>{{ investimento.data_vencimento|date:"d/m/Y"|default:"—" }}</td>
+                                <td class="text-end">R$ {{ investimento.valor_inicial|floatformat:2 }}</td>
+                                <td>{{ investimento.taxa_rendimento|default:"—" }}</td>
+                                <td>
+                                    {% if investimento.ativo %}
+                                        <span class="badge bg-success">Ativo</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Resgatado</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    Nenhum investimento cadastrado.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         {% include 'app_investimento/investimentocriar_modal.html' %}

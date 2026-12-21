@@ -120,3 +120,4 @@ class DespesaCriarView(CreateView):
 class DespesaListarView(ListView):
     model = Despesa    
     template_name = 'app_despesa/despesaListar.html'
+    context_object_name = 'despesa'
